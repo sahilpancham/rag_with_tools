@@ -27,8 +27,6 @@ pip install streamlit pypdf2 langchain google-generativeai faiss-cpu dotenv
 ## Setup Instructions
 
 1. **Clone the repository**:
-   Clone this repository to your local machine or server.
-
    ```bash
    git clone <repository-url>
    cd <repository-folder>
@@ -42,8 +40,6 @@ pip install streamlit pypdf2 langchain google-generativeai faiss-cpu dotenv
    ```
 
 3. **Run the Streamlit app**:
-   After installing the required libraries and setting up the `.env` file, run the app using:
-
    ```bash
    streamlit run app.py
    ```
@@ -69,7 +65,6 @@ The app uses the Flash Gemini 2.0 model via the LangChain `ChatGoogleGenerativeA
 Ensure that the Google API key is loaded correctly from the `.env` file using the `dotenv` library. This key is required to use the Google Generative AI model for embedding and question answering.
 
 ## Example Usage
-
 1. Upload your PDF documents via the sidebar.
 2. Click "Submit & Process" to process the documents.
 3. Once the PDFs are processed, enter a question in the text input field.
@@ -81,6 +76,41 @@ Ensure that the Google API key is loaded correctly from the `.env` file using th
 - **LangChain**: For text splitting, embeddings, and question-answering functionality.
 - **FAISS**: For storing and searching through text embeddings.
 - **Google Generative AI**: For embedding generation and question answering.
+
+---
+
+## 🔑 Architecture & Key Design Choices
+
+### Architecture
+1. **Frontend (Streamlit)**  
+   - Provides a simple interface for uploading PDFs and asking questions.  
+   - Displays which pipeline/tool was used (Calculator, Dictionary, or RAG).  
+
+2. **Data Ingestion**  
+   - PDFs → Extract text with **PyPDF2**.  
+   - Split into chunks with **LangChain RecursiveCharacterTextSplitter**.  
+
+3. **Vector Store & Retrieval**  
+   - Store embeddings using **FAISS**.  
+   - Retrieve top-3 most relevant chunks per query.  
+
+4. **LLM Integration**  
+   - Uses **Google Gemini Flash 2.0** via LangChain for reasoning over retrieved context.  
+
+5. **Agentic Workflow**  
+   - If query contains **“calculate”** → calculator tool.  
+   - If query contains **“define”** → dictionary API.  
+   - Else → RAG pipeline (Vector Store + LLM).  
+   - Logs each decision step for transparency.  
+
+### Key Design Choices
+- **FAISS chosen**: lightweight, fast, and easy to run locally (vs. Pinecone/Chroma which require extra setup).  
+- **LangChain abstractions**: simplifies chunking, embeddings, and chaining with LLM.  
+- **Streamlit UI**: quick to prototype, deploy, and share.  
+- **Agentic routing**: demonstrates hybrid workflows (Tools + RAG + LLM) in one system.  
+- **Security**: `.env` is ignored in GitHub, Streamlit Cloud secrets manager is used for deployment.  
+
+---
 
 ## License
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
