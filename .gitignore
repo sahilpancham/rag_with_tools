@@ -1,0 +1,71 @@
+# -----------------------
+# Python cache / build
+# -----------------------
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.pkl
+*.so
+
+# Byte-compiled / optimized / DLL files
+*.dll
+*.dylib
+*.exe
+
+# -----------------------
+# Virtual environments
+# -----------------------
+venv/
+env/
+.venv/
+ENV/
+
+# -----------------------
+# Environment variables
+# -----------------------
+.env
+*.env
+
+# -----------------------
+# Streamlit / logs
+# -----------------------
+.streamlit/
+logs/
+*.log
+
+# -----------------------
+# OS specific files
+# -----------------------
+.DS_Store
+Thumbs.db
+
+# -----------------------
+# Jupyter Notebook
+# -----------------------
+.ipynb_checkpoints/
+*.ipynb
+
+# -----------------------
+# Large / local data files
+# -----------------------
+*.pdf
+*.docx
+*.csv
+*.db
+*.sqlite3
+*.zip
+*.tar.gz
+
+# -----------------------
+# Vector stores / indexes
+# -----------------------
+faiss_index/
+*.faiss
+*.pkl
+
+# -----------------------
+# Misc
+# -----------------------
+.idea/
+.vscode/
