@@ -2,6 +2,9 @@
 
 This is a Streamlit-based application that allows users to interact with PDF documents by asking questions based on the content within them. The app uses the Flash Gemini 2.0 model for advanced conversational capabilities, providing users with relevant answers from the uploaded PDFs.
 
+## 🚀 Live Demo
+You can try the live app here: [ragwithtools.streamlit.app](https://ragwithtools.streamlit.app/)
+
 ## Features
 - Upload and process multiple PDF files.
 - Extract text from PDFs and split it into manageable chunks.
